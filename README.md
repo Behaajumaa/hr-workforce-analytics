@@ -1,6 +1,8 @@
+<img src="brand/header.webp" width="100%" alt="HR workforce analytics: hiring source predicts who stays. 61% of Google Search hires left, against 16% of referrals.">
+
 # Project 03 — HR Workforce Analytics
 
-**[Open the live Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiYjYyYTExODItMTBiNS00NGYzLWIwYWMtZDYzN2M5NWFhMWY5IiwidCI6ImJiYjhjYzEzLTBkOTctNDY1Ny04YTk2LTc2Y2Y5MmRkNzUyOSJ9)**
+<a href="https://app.powerbi.com/view?r=eyJrIjoiYjYyYTExODItMTBiNS00NGYzLWIwYWMtZDYzN2M5NWFhMWY5IiwidCI6ImJiYjhjYzEzLTBkOTctNDY1Ny04YTk2LTc2Y2Y5MmRkNzUyOSJ9"><img src="brand/button-live-dashboard.png" width="260" alt="Open the live Power BI dashboard"></a>
 
 [![Workforce overview page](design/hr_workforce_overview.png)](https://app.powerbi.com/view?r=eyJrIjoiYjYyYTExODItMTBiNS00NGYzLWIwYWMtZDYzN2M5NWFhMWY5IiwidCI6ImJiYjhjYzEzLTBkOTctNDY1Ny04YTk2LTc2Y2Y5MmRkNzUyOSJ9)
 
@@ -66,3 +68,9 @@ report    manager briefing (Word), analysis.json
 design    dashboard mock-up, overview screenshot, page backgrounds
 powerbi   Power BI project (PBIP), five pages
 ```
+
+---
+
+<a href="https://behaajumaa.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/mark-dark.svg"><img src="brand/mark-light.svg" width="28" alt="Behaa Jumaa logo"></picture></a>
+
+**Behaa Jumaa**, data analyst. [Portfolio](https://behaajumaa.github.io/) · [LinkedIn](https://www.linkedin.com/in/behaa-jumaa/) · [More projects](https://github.com/Behaajumaa)
