@@ -1,0 +1,14 @@
+table Year
+	lineageTag: 9de4a1a9-7e02-46ad-bd44-8e3e0114246a
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 44ec0d88-96d2-4da5-b46d-f82e78650087
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	partition Year = calculated
+		mode: import
+		source = DATATABLE("Year", INTEGER, {{2015}, {2016}, {2017}, {2018}})
+

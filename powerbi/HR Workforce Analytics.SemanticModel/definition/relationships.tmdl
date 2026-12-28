@@ -1,0 +1,16 @@
+relationship Employees_Department
+	fromColumn: Employees.DeptID
+	toColumn: Department.DeptID
+
+relationship Employees_Position
+	fromColumn: Employees.PositionKey
+	toColumn: Position.PositionKey
+
+relationship Employees_Manager
+	fromColumn: Employees.ManagerKey
+	toColumn: Manager.ManagerKey
+
+relationship Employees_RecruitmentSource
+	fromColumn: Employees.SourceKey
+	toColumn: 'Recruitment Source'.SourceKey
+

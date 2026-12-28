@@ -1,0 +1,64 @@
+{
+  "name": "HR Platform - Teal Coral",
+  "dataColors": [
+    "#194350",
+    "#9DBEB8",
+    "#E8706A",
+    "#B9694F",
+    "#FFC2B4",
+    "#5E8F88",
+    "#C9DCD8",
+    "#87979B"
+  ],
+  "foreground": "#192B32",
+  "foregroundNeutralSecondary": "#87979B",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F4F6F6",
+  "tableAccent": "#194350",
+  "good": "#194350",
+  "bad": "#E8706A",
+  "neutral": "#B9694F",
+  "textClasses": {
+    "title": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#192B32"
+    },
+    "label": {
+      "fontSize": 9,
+      "fontFace": "Segoe UI",
+      "color": "#87979B"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

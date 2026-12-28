@@ -1,0 +1,422 @@
+{
+ "kpi": {
+  "ever_employed": 311,
+  "active": 207,
+  "left": 104,
+  "left_vol": 88,
+  "left_cause": 16,
+  "turnover": 0.3344,
+  "peak_hc": 246,
+  "peak_month": "2015-03-01",
+  "avg_tenure_active": 5.5,
+  "median_salary": 63051,
+  "engagement": 4.12,
+  "absence_days": 9.8,
+  "female_share": 0.56
+ },
+ "years": [
+  {
+   "Year": 2006,
+   "headcount": 1,
+   "hires": 1,
+   "vol": 0,
+   "cause": 0
+  },
+  {
+   "Year": 2007,
+   "headcount": 3,
+   "hires": 2,
+   "vol": 0,
+   "cause": 0
+  },
+  {
+   "Year": 2008,
+   "headcount": 6,
+   "hires": 3,
+   "vol": 0,
+   "cause": 0
+  },
+  {
+   "Year": 2009,
+   "headcount": 13,
+   "hires": 7,
+   "vol": 0,
+   "cause": 0
+  },
+  {
+   "Year": 2010,
+   "headcount": 21,
+   "hires": 9,
+   "vol": 1,
+   "cause": 0
+  },
+  {
+   "Year": 2011,
+   "headcount": 101,
+   "hires": 83,
+   "vol": 3,
+   "cause": 0
+  },
+  {
+   "Year": 2012,
+   "headcount": 138,
+   "hires": 45,
+   "vol": 8,
+   "cause": 0
+  },
+  {
+   "Year": 2013,
+   "headcount": 169,
+   "hires": 44,
+   "vol": 12,
+   "cause": 1
+  },
+  {
+   "Year": 2014,
+   "headcount": 216,
+   "hires": 60,
+   "vol": 13,
+   "cause": 0
+  },
+  {
+   "Year": 2015,
+   "headcount": 229,
+   "hires": 36,
+   "vol": 18,
+   "cause": 5
+  },
+  {
+   "Year": 2016,
+   "headcount": 221,
+   "hires": 14,
+   "vol": 18,
+   "cause": 4
+  },
+  {
+   "Year": 2017,
+   "headcount": 219,
+   "hires": 6,
+   "vol": 6,
+   "cause": 2
+  },
+  {
+   "Year": 2018,
+   "headcount": 207,
+   "hires": 1,
+   "vol": 9,
+   "cause": 4
+  },
+  {
+   "Year": 2019,
+   "headcount": 207,
+   "hires": 0,
+   "vol": 0,
+   "cause": 0
+  }
+ ],
+ "sources": [
+  {
+   "RecruitmentSource": "Website",
+   "hires": 14,
+   "left": 2,
+   "exceeds": 0.07142857142857142,
+   "turnover": 0.143
+  },
+  {
+   "RecruitmentSource": "Employee Referral",
+   "hires": 31,
+   "left": 5,
+   "exceeds": 0.16129032258064516,
+   "turnover": 0.161
+  },
+  {
+   "RecruitmentSource": "LinkedIn",
+   "hires": 76,
+   "left": 18,
+   "exceeds": 0.11842105263157894,
+   "turnover": 0.237
+  },
+  {
+   "RecruitmentSource": "Indeed",
+   "hires": 87,
+   "left": 21,
+   "exceeds": 0.13793103448275862,
+   "turnover": 0.241
+  },
+  {
+   "RecruitmentSource": "CareerBuilder",
+   "hires": 23,
+   "left": 11,
+   "exceeds": 0.08695652173913043,
+   "turnover": 0.478
+  },
+  {
+   "RecruitmentSource": "Diversity Job Fair",
+   "hires": 29,
+   "left": 16,
+   "exceeds": 0.20689655172413793,
+   "turnover": 0.552
+  },
+  {
+   "RecruitmentSource": "Google Search",
+   "hires": 49,
+   "left": 30,
+   "exceeds": 0.04081632653061224,
+   "turnover": 0.612
+  }
+ ],
+ "performance": [
+  {
+   "PerfScoreID": 1,
+   "PerformanceScore": "PIP",
+   "n": 13,
+   "turnover": 0.385,
+   "engagement": 2.219
+  },
+  {
+   "PerfScoreID": 2,
+   "PerformanceScore": "Needs Improvement",
+   "n": 18,
+   "turnover": 0.556,
+   "engagement": 2.991
+  },
+  {
+   "PerfScoreID": 3,
+   "PerformanceScore": "Fully Meets",
+   "n": 243,
+   "turnover": 0.333,
+   "engagement": 4.238
+  },
+  {
+   "PerfScoreID": 4,
+   "PerformanceScore": "Exceeds",
+   "n": 37,
+   "turnover": 0.216,
+   "engagement": 4.479
+  }
+ ],
+ "late": {
+  "late": {
+   "n": 33.0,
+   "perf": 1.7,
+   "eng": 2.74,
+   "turnover": 0.48
+  },
+  "on_time": {
+   "n": 278.0,
+   "perf": 3.13,
+   "eng": 4.27,
+   "turnover": 0.32
+  }
+ },
+ "pay_dept": [
+  {
+   "dept": "Admin Offices",
+   "female": 81175,
+   "male": 64520,
+   "nF": 4,
+   "nM": 3
+  },
+  {
+   "dept": "IT/IS",
+   "female": 89292,
+   "male": 90100,
+   "nF": 19,
+   "nM": 21
+  },
+  {
+   "dept": "Production",
+   "female": 60724,
+   "male": 59472,
+   "nF": 75,
+   "nM": 51
+  },
+  {
+   "dept": "Sales",
+   "female": 62447,
+   "male": 66059,
+   "nF": 12,
+   "nM": 14
+  },
+  {
+   "dept": "Software Engineering",
+   "female": 95660,
+   "male": 85340,
+   "nF": 5,
+   "nM": 2
+  }
+ ],
+ "same_role_gap": 0.0054,
+ "reason_groups": {
+  "Career & pay": 40,
+  "Life event": 24,
+  "Work experience": 22,
+  "Performance & conduct": 18
+ },
+ "reasons_top": {
+  "Another position": 20,
+  "Unhappy": 14,
+  "More money": 11,
+  "Career change": 9,
+  "Hours": 8,
+  "Attendance": 7
+ },
+ "prod_managers": [
+  {
+   "ManagerName": "Amy Dunn",
+   "n": 21,
+   "turnover": 0.619
+  },
+  {
+   "ManagerName": "Webster Butler",
+   "n": 21,
+   "turnover": 0.619
+  },
+  {
+   "ManagerName": "Kissy Sullivan",
+   "n": 22,
+   "turnover": 0.545
+  },
+  {
+   "ManagerName": "Michael Albert",
+   "n": 22,
+   "turnover": 0.409
+  },
+  {
+   "ManagerName": "Elijiah Gray",
+   "n": 22,
+   "turnover": 0.364
+  },
+  {
+   "ManagerName": "Janet King",
+   "n": 15,
+   "turnover": 0.333
+  },
+  {
+   "ManagerName": "David Stanley",
+   "n": 21,
+   "turnover": 0.286
+  },
+  {
+   "ManagerName": "Brannon Miller",
+   "n": 22,
+   "turnover": 0.273
+  },
+  {
+   "ManagerName": "Kelley Spirea",
+   "n": 22,
+   "turnover": 0.273
+  },
+  {
+   "ManagerName": "Ketsia Liebig",
+   "n": 21,
+   "turnover": 0.238
+  }
+ ],
+ "dept": [
+  {
+   "Department": "Admin Offices",
+   "n": 9,
+   "turnover": 0.222,
+   "absence": 8.667
+  },
+  {
+   "Department": "Executive Office",
+   "n": 1,
+   "turnover": 0.0,
+   "absence": 10.0
+  },
+  {
+   "Department": "IT/IS",
+   "n": 50,
+   "turnover": 0.2,
+   "absence": 10.44
+  },
+  {
+   "Department": "Production",
+   "n": 209,
+   "turnover": 0.397,
+   "absence": 10.144
+  },
+  {
+   "Department": "Sales",
+   "n": 31,
+   "turnover": 0.161,
+   "absence": 11.548
+  },
+  {
+   "Department": "Software Engineering",
+   "n": 11,
+   "turnover": 0.364,
+   "absence": 8.727
+  }
+ ],
+ "tenure_leavers_median": 3.4,
+ "hire_year_status": {
+  "2006": {
+   "Active": 1,
+   "Left - for cause": 0,
+   "Left - voluntary": 0
+  },
+  "2007": {
+   "Active": 1,
+   "Left - for cause": 0,
+   "Left - voluntary": 1
+  },
+  "2008": {
+   "Active": 2,
+   "Left - for cause": 0,
+   "Left - voluntary": 1
+  },
+  "2009": {
+   "Active": 4,
+   "Left - for cause": 0,
+   "Left - voluntary": 3
+  },
+  "2010": {
+   "Active": 6,
+   "Left - for cause": 0,
+   "Left - voluntary": 3
+  },
+  "2011": {
+   "Active": 24,
+   "Left - for cause": 6,
+   "Left - voluntary": 53
+  },
+  "2012": {
+   "Active": 29,
+   "Left - for cause": 1,
+   "Left - voluntary": 15
+  },
+  "2013": {
+   "Active": 37,
+   "Left - for cause": 0,
+   "Left - voluntary": 7
+  },
+  "2014": {
+   "Active": 53,
+   "Left - for cause": 6,
+   "Left - voluntary": 1
+  },
+  "2015": {
+   "Active": 29,
+   "Left - for cause": 3,
+   "Left - voluntary": 4
+  },
+  "2016": {
+   "Active": 14,
+   "Left - for cause": 0,
+   "Left - voluntary": 0
+  },
+  "2017": {
+   "Active": 6,
+   "Left - for cause": 0,
+   "Left - voluntary": 0
+  },
+  "2018": {
+   "Active": 1,
+   "Left - for cause": 0,
+   "Left - voluntary": 0
+  }
+ }
+}

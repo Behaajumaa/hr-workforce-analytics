@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "customTheme": {
+      "name": "HRPlatform.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.97",
+        "report": "2.0.97",
+        "page": "1.3.97"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "hr_bg_pay_performance.png",
+          "path": "hr_bg_pay_performance.png",
+          "type": "Image"
+        },
+        {
+          "name": "hr_bg_people_overview.png",
+          "path": "hr_bg_people_overview.png",
+          "type": "Image"
+        },
+        {
+          "name": "hr_bg_people.png",
+          "path": "hr_bg_people.png",
+          "type": "Image"
+        },
+        {
+          "name": "hr_bg_retention.png",
+          "path": "hr_bg_retention.png",
+          "type": "Image"
+        },
+        {
+          "name": "hr_bg_talent_flow.png",
+          "path": "hr_bg_talent_flow.png",
+          "type": "Image"
+        },
+        {
+          "name": "HRPlatform.json",
+          "path": "HRPlatform.json",
+          "type": "CustomTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "useEnhancedTooltips": false,
+    "filterPaneHiddenInEditMode": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

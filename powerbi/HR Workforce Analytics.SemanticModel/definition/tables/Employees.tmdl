@@ -1,0 +1,597 @@
+table Employees
+	lineageTag: 77b442d6-c046-45d9-af12-97409a521cc2
+
+	measure 'Employees Ever' = COUNTROWS(Employees)
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 2c82a8d0-a041-4268-8bc5-2ae229520a21
+
+	measure 'Active Employees' = CALCULATE(COUNTROWS(Employees), Employees[Left] = 0)
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: bb32103d-4764-4afa-b0c7-0ac07c9d96b5
+
+	measure Leavers = CALCULATE(COUNTROWS(Employees), Employees[Left] = 1)
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: f83a1c73-6036-43b2-be45-cc429fcdce1f
+
+	measure 'Left By Choice' = CALCULATE(COUNTROWS(Employees), Employees[Left] = 1, Employees[LeftVoluntarily] = 1)
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: b97cfb50-35f5-4fe2-b55b-a43d5f1832ed
+
+	measure 'Let Go' = CALCULATE(COUNTROWS(Employees), Employees[Left] = 1, Employees[LeftVoluntarily] = 0)
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: b7500dde-3c6c-412f-bb44-983501f07f10
+
+	measure Turnover = DIVIDE([Leavers] + 0, [Employees Ever])
+		formatString: 0%
+		displayFolder: Core
+		lineageTag: e2f609a3-b2a2-4820-88e8-4be8bcf3012e
+
+	measure 'Median Salary' = CALCULATE(MEDIAN(Employees[Salary]), Employees[Left] = 0)
+		formatString: \$#,0
+		displayFolder: Core
+		lineageTag: 9ca0fa29-cac1-484c-b655-a853bcb5644d
+
+	measure 'Engagement Avg' = CALCULATE(AVERAGE(Employees[Engagement]), Employees[Left] = 0)
+		formatString: 0.0
+		displayFolder: Core
+		lineageTag: 285df7f0-ad0a-4996-9bad-2c95137d5c65
+
+	measure 'Absence Days Avg' = CALCULATE(AVERAGE(Employees[Absences]), Employees[Left] = 0)
+		formatString: 0.0
+		displayFolder: Core
+		lineageTag: 5bd405c4-ce0c-4e5f-96eb-b1830cee28f8
+
+	measure 'Headcount Month' = VAR d = MAX('Month'[MonthEnd]) RETURN COUNTROWS(FILTER(Employees, Employees[DateofHire] <= d && (ISBLANK(Employees[DateofTermination]) || Employees[DateofTermination] > d)))
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 3f74429b-b02d-47d3-a9d7-938dfa38eb99
+
+	measure 'Selected Year' = SELECTEDVALUE('Year'[Year], 2018)
+		formatString: 0
+		displayFolder: Time
+		lineageTag: 8a626ee5-5788-4456-b49b-a78b20f57b7d
+
+	measure 'Headcount End Of Year' = VAR y = SELECTEDVALUE('Year'[Year], 2018) VAR d = DATE(y, 12, 31) RETURN COUNTROWS(FILTER(Employees, Employees[DateofHire] <= d && (ISBLANK(Employees[DateofTermination]) || Employees[DateofTermination] > d)))
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 4f5b5b1a-3205-4f73-a9b3-c5f8fb47b893
+
+	measure 'Headcount End Of Prior Year' = VAR y = SELECTEDVALUE('Year'[Year], 2018) - 1 VAR d = DATE(y, 12, 31) RETURN COUNTROWS(FILTER(Employees, Employees[DateofHire] <= d && (ISBLANK(Employees[DateofTermination]) || Employees[DateofTermination] > d)))
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 7f69dc1c-cf32-4ef0-81b9-4361d86a68c0
+
+	measure 'Hires In Year' = VAR y = SELECTEDVALUE('Year'[Year], 2018) RETURN COUNTROWS(FILTER(Employees, YEAR(Employees[DateofHire]) = y)) + 0
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 7a5b0afd-eb45-43b5-bb8c-929e2b250a02
+
+	measure 'Hires In Prior Year' = VAR y = SELECTEDVALUE('Year'[Year], 2018) - 1 RETURN COUNTROWS(FILTER(Employees, YEAR(Employees[DateofHire]) = y)) + 0
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 237856fd-e52e-425a-97a8-55d5d3c962a8
+
+	measure 'Exits In Year' = VAR y = SELECTEDVALUE('Year'[Year], 2018) RETURN COUNTROWS(FILTER(Employees, NOT ISBLANK(Employees[DateofTermination]) && YEAR(Employees[DateofTermination]) = y)) + 0
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 82be0788-74d8-46a7-aed9-28e55d8378ac
+
+	measure 'Exits In Prior Year' = VAR y = SELECTEDVALUE('Year'[Year], 2018) - 1 RETURN COUNTROWS(FILTER(Employees, NOT ISBLANK(Employees[DateofTermination]) && YEAR(Employees[DateofTermination]) = y)) + 0
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: d796c5ea-2d78-4c6c-ba3f-706020579846
+
+	measure 'Turnover Rate Year' = VAR y = SELECTEDVALUE('Year'[Year], 2018) RETURN DIVIDE([Exits In Year], AVERAGEX(FILTER(ALL('Month'), YEAR('Month'[MonthEnd]) = y), [Headcount Month]))
+		formatString: 0.0%
+		displayFolder: Time
+		lineageTag: e7519da9-9509-487c-a259-87b1378b0840
+
+	measure 'Turnover Rate Prior Year' = VAR y = SELECTEDVALUE('Year'[Year], 2018) - 1 RETURN DIVIDE([Exits In Prior Year], AVERAGEX(FILTER(ALL('Month'), YEAR('Month'[MonthEnd]) = y), [Headcount Month]))
+		formatString: 0.0%
+		displayFolder: Time
+		lineageTag: 456330c4-58cd-47af-9e8d-3a7040e09d39
+
+	measure 'Leavers Top Reasons' = VAR r = [Leavers] VAR rk = RANKX(FILTER(ALLSELECTED(Employees[TermReason]), Employees[TermReason] <> "Still employed"), [Leavers], , DESC, Dense) RETURN IF(SELECTEDVALUE(Employees[TermReason]) <> "Still employed" && rk <= 6, r)
+		formatString: #,0
+		displayFolder: Exits
+		lineageTag: 02db4a07-d354-4bf8-86be-601122184520
+
+	measure 'Color Reason' = VAR mx = MAXX(FILTER(ALLSELECTED(Employees[TermReason]), Employees[TermReason] <> "Still employed"), [Leavers]) RETURN IF([Leavers] = mx, "#E8706A", "#FFC2B4")
+		displayFolder: Colors
+		lineageTag: cad4d40a-4063-4387-a32a-23a4f122654c
+
+	measure 'Color Turnover' = VAR t = [Turnover] RETURN IF(t >= 0.45, "#D45F59", IF(t >= 0.2, "#B9694F", "#194350"))
+		displayFolder: Colors
+		lineageTag: 126ab6f5-5d85-408f-8a7b-cdae40d4ba3f
+
+	measure 'Color Turnover Dept' = VAR t = [Turnover] RETURN IF(t >= 0.35, "#E8706A", "#194350")
+		displayFolder: Colors
+		lineageTag: 8e2dca93-a2b9-4d83-a772-579cb9c85d90
+
+	measure 'Color Turnover Dept Text' = VAR t = [Turnover] RETURN IF(t >= 0.35, "#D45F59", "#194350")
+		displayFolder: Colors
+		lineageTag: 47e15854-fedc-43fb-9a5f-f80b1d60f70d
+
+	measure 'Text Subtitle' = IF(ISFILTERED(Department[Department]), CONCATENATEX(VALUES(Department[Department]), Department[Department], ", "), "All departments") & " · snapshot 28 Feb 2019"
+		displayFolder: Text
+		lineageTag: b5695fc0-65af-431e-b156-63d7deda8062
+
+	measure 'Label Employees' = "Employees at end of " & SELECTEDVALUE('Year'[Year], 2018)
+		displayFolder: Text
+		lineageTag: f6538a6b-7291-4c45-ad06-a5e903150ca9
+
+	measure 'Label Hires' = "New hires in " & SELECTEDVALUE('Year'[Year], 2018)
+		displayFolder: Text
+		lineageTag: f25a9ab2-d2b3-463f-833f-6ce2fd9f6da1
+
+	measure 'Label Exits' = "Exits in " & SELECTEDVALUE('Year'[Year], 2018)
+		displayFolder: Text
+		lineageTag: 78ac1ad8-95d9-40d3-9d7f-76ee96f0be7f
+
+	measure 'Label Turnover' = "Turnover rate " & SELECTEDVALUE('Year'[Year], 2018)
+		displayFolder: Text
+		lineageTag: 91123597-d5a5-439c-ad04-ee71e893e932
+
+	measure 'KPI Employees' = FORMAT([Headcount End Of Year], "#,0")
+		displayFolder: Text
+		lineageTag: f5c10282-fd6d-47a5-b554-652b8e4bc952
+
+	measure 'KPI Hires' = FORMAT([Hires In Year], "#,0")
+		displayFolder: Text
+		lineageTag: 3de62d94-7323-4cae-a2a6-e18117e4358c
+
+	measure 'KPI Exits' = FORMAT([Exits In Year], "#,0")
+		displayFolder: Text
+		lineageTag: 7c1397b0-166a-4681-b6f1-e5767e4325f2
+
+	measure 'KPI Turnover' = FORMAT([Turnover Rate Year], "0.0%")
+		displayFolder: Text
+		lineageTag: c4290244-0b1b-434a-9ed6-0878627e867b
+
+	measure 'Delta Employees' = FORMAT([Headcount End Of Year] - [Headcount End Of Prior Year], "+#,0;-#,0;0") & " vs end of " & (SELECTEDVALUE('Year'[Year], 2018) - 1)
+		displayFolder: Text
+		lineageTag: 0a6a42e4-f989-4aed-8d78-2c83c9cfbfc9
+
+	measure 'Delta Hires' = FORMAT([Hires In Prior Year], "#,0") & " in " & (SELECTEDVALUE('Year'[Year], 2018) - 1)
+		displayFolder: Text
+		lineageTag: 9f23c9c9-4bb4-4e13-81f5-d26760d330b0
+
+	measure 'Delta Exits' = FORMAT([Exits In Prior Year], "#,0") & " in " & (SELECTEDVALUE('Year'[Year], 2018) - 1)
+		displayFolder: Text
+		lineageTag: d41d706d-d550-4db2-be92-80e043a8374e
+
+	measure 'Delta Turnover' = FORMAT([Turnover Rate Prior Year], "0.0%") & " in " & (SELECTEDVALUE('Year'[Year], 2018) - 1)
+		displayFolder: Text
+		lineageTag: bcc4bfe0-0359-47ff-ad7d-cb25c326ba1e
+
+	measure 'Text Peak' = VAR t = ADDCOLUMNS(ALL('Month'), "@h", [Headcount Month]) VAR mx = MAXX(t, [@h]) VAR m = MINX(FILTER(t, [@h] = mx), 'Month'[MonthEnd]) RETURN "Peak " & FORMAT(mx, "#,0") & " · " & FORMAT(m, "mmm yyyy")
+		displayFolder: Text
+		lineageTag: 29b9cd87-434b-4f99-99bc-dff52d640169
+
+	measure 'KPI Leavers' = FORMAT([Leavers], "#,0")
+		displayFolder: Text
+		lineageTag: 037e3b77-5ce9-4ec4-84f5-63e70b922c1d
+
+	measure 'KPI Left By Choice' = FORMAT([Left By Choice], "#,0")
+		displayFolder: Text
+		lineageTag: 9392d5d9-f801-4446-a12d-452eadbbfb46
+
+	measure 'KPI Let Go' = FORMAT([Let Go] + 0, "#,0")
+		displayFolder: Text
+		lineageTag: 847b980a-fe1d-4e64-b1a1-df3481524c63
+
+	measure 'Headcount Since 2011' = IF(MAX('Month'[MonthStart]) >= DATE(2011, 1, 1), [Headcount Month])
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 69403229-633a-407c-9909-a50dffdc2b2c
+
+	measure 'Women Share' = DIVIDE(CALCULATE([Active Employees], Employees[Sex] = "Female"), [Active Employees])
+		formatString: 0%
+		displayFolder: People
+		lineageTag: fda512af-497d-4043-b576-f002d27fbcfd
+
+	measure 'Avg Tenure Active' = CALCULATE(AVERAGE(Employees[TenureYears]), Employees[Left] = 0)
+		formatString: 0.0
+		displayFolder: People
+		lineageTag: 254fa662-46b7-47e2-a5aa-bf3bead60e4e
+
+	measure 'Avg Age Active' = CALCULATE(AVERAGE(Employees[AgeAtSnapshot]), Employees[Left] = 0)
+		formatString: 0
+		displayFolder: People
+		lineageTag: d340fd0b-057b-4597-b69e-22f3a362769e
+
+	measure 'KPI Active' = FORMAT([Active Employees], "#,0")
+		displayFolder: Text
+		lineageTag: 22b88fce-10d3-416f-99b0-fc9b4d38e4a2
+
+	measure 'KPI Women' = FORMAT([Women Share], "0%")
+		displayFolder: Text
+		lineageTag: 935c58a5-bd55-4fa9-8e64-9683d2ef8d6c
+
+	measure 'KPI Avg Tenure' = FORMAT([Avg Tenure Active], "0.0")
+		displayFolder: Text
+		lineageTag: 40b2357e-29a7-4a7a-bcdb-2959685af41c
+
+	measure 'KPI Avg Age' = FORMAT([Avg Age Active], "0")
+		displayFolder: Text
+		lineageTag: 2f7f75e4-c277-494c-b207-f770afe5229a
+
+	measure 'Hires Since 2016' = CALCULATE([Employees Ever], Employees[HireYear] >= 2016) + 0
+		formatString: #,0
+		displayFolder: Flow
+		lineageTag: f158d697-77f9-494a-b36b-8a9d5e7c2094
+
+	measure 'Hires Period' = IF(MAX('Month'[Year]) <= 2018, VAR s = MIN('Month'[MonthStart]) VAR e = MAX('Month'[MonthEnd]) RETURN COUNTROWS(FILTER(Employees, Employees[DateofHire] >= s && Employees[DateofHire] <= e)) + 0)
+		formatString: #,0
+		displayFolder: Flow
+		lineageTag: 0667f565-e29b-4976-895d-b7c70d7588e2
+
+	measure 'Exits Period' = IF(MAX('Month'[Year]) <= 2018, VAR s = MIN('Month'[MonthStart]) VAR e = MAX('Month'[MonthEnd]) RETURN COUNTROWS(FILTER(Employees, NOT ISBLANK(Employees[DateofTermination]) && Employees[DateofTermination] >= s && Employees[DateofTermination] <= e)) + 0)
+		formatString: #,0
+		displayFolder: Flow
+		lineageTag: 34404ba8-9c28-40c0-bb77-6b8c7121958b
+
+	measure 'Headcount Period End' = IF(MAX('Month'[Year]) <= 2018, [Headcount Month])
+		formatString: #,0
+		displayFolder: Flow
+		lineageTag: 4f2d02a6-5fe3-4e27-afc8-eae6c5362f60
+
+	measure 'Exceeds Share' = DIVIDE(CALCULATE(COUNTROWS(Employees), Employees[PerfScoreID] = 4), [Employees Ever])
+		formatString: 0%
+		displayFolder: Flow
+		lineageTag: e2e50986-2df5-42c8-8fcf-a7b5f334946c
+
+	measure 'KPI Hires Total' = FORMAT([Employees Ever], "#,0")
+		displayFolder: Text
+		lineageTag: 33e46b5e-6963-45c5-ad95-89374140bbe3
+
+	measure 'KPI Exits Total' = FORMAT([Leavers] + 0, "#,0")
+		displayFolder: Text
+		lineageTag: 290da828-0c9b-4824-9d7b-a8bd5470f1ff
+
+	measure 'KPI Peak Hire Year' = VAR t = ADDCOLUMNS(VALUES(Employees[HireYear]), "@n", [Employees Ever]) VAR tp = TOPN(1, t, [@n], DESC, Employees[HireYear], ASC) RETURN MAXX(tp, Employees[HireYear]) & " · " & FORMAT(MAXX(tp, [@n]), "#,0")
+		displayFolder: Text
+		lineageTag: 46404ed7-c16b-4f55-b67b-f019cc24e624
+
+	measure 'KPI Hires Since 2016' = FORMAT([Hires Since 2016], "#,0")
+		displayFolder: Text
+		lineageTag: 2cd9ebb4-e45e-43c3-a7f7-4694080774ed
+
+	measure 'Median Stay Leavers' = CALCULATE(MEDIAN(Employees[TenureYears]), Employees[Left] = 1)
+		formatString: 0.0
+		displayFolder: Retention
+		lineageTag: b120e987-4e4e-4b4d-85f8-1cd0265217a1
+
+	measure 'KPI Turnover All' = FORMAT([Turnover] + 0, "0%")
+		displayFolder: Text
+		lineageTag: f4d6583b-54b8-435e-b031-5dfd4881e118
+
+	measure 'KPI Median Stay' = FORMAT([Median Stay Leavers], "0.0")
+		displayFolder: Text
+		lineageTag: ca3bc862-0b38-489b-a201-627d4f493ca8
+
+	measure 'Women Pay Ratio' = DIVIDE(CALCULATE([Median Salary], Employees[Sex] = "Female"), CALCULATE([Median Salary], Employees[Sex] = "Male"))
+		formatString: 0%
+		displayFolder: Pay
+		lineageTag: 876e62c7-a09a-4cf8-9a28-6638e8236416
+
+	measure 'Meet Or Exceed Share' = DIVIDE(CALCULATE([Active Employees], Employees[PerfScoreID] >= 3), [Active Employees])
+		formatString: 0%
+		displayFolder: Pay
+		lineageTag: eab52b6f-6d26-4521-b1bf-b9d1ac950f84
+
+	measure 'Engagement All' = AVERAGE(Employees[Engagement])
+		formatString: 0.0
+		displayFolder: Pay
+		lineageTag: cdc8ac88-5712-4742-9ce0-dc4805ea0dbc
+
+	measure 'Satisfaction All' = AVERAGE(Employees[EmpSatisfaction])
+		formatString: 0.0
+		displayFolder: Pay
+		lineageTag: c458c355-f6f4-475f-9ce3-4fad129e621d
+
+	measure 'Absences All' = AVERAGE(Employees[Absences])
+		formatString: 0.0
+		displayFolder: Pay
+		lineageTag: 8952ef77-da39-4cb2-bf8e-4774ac7d17ab
+
+	measure 'Perf Score Avg' = AVERAGE(Employees[PerfScoreID])
+		formatString: 0.0
+		displayFolder: Pay
+		lineageTag: 237989ca-ae14-4831-99a0-f29fbb6978b7
+
+	measure 'Median Salary Chart' = IF(SELECTEDVALUE(Department[Department]) <> "Executive Office", [Median Salary])
+		formatString: \$#,0
+		displayFolder: Pay
+		lineageTag: ffb225bd-e167-4541-a371-25c845cfcc2f
+
+	measure 'KPI Median Salary' = FORMAT([Median Salary], "$#,0")
+		displayFolder: Text
+		lineageTag: 52c442cb-449f-4545-aa3d-e8681ce7a505
+
+	measure 'KPI Women Pay' = FORMAT([Women Pay Ratio], "0%")
+		displayFolder: Text
+		lineageTag: 7bb2acbd-db70-416e-b7e5-a658b07c4f17
+
+	measure 'KPI Meet Or Exceed' = FORMAT([Meet Or Exceed Share], "0%")
+		displayFolder: Text
+		lineageTag: a72535d1-a913-4352-81cf-82420fad9dd1
+
+	measure 'KPI Engagement' = FORMAT([Engagement Avg], "0.00")
+		displayFolder: Text
+		lineageTag: 9f3df936-4df5-4184-a542-b07c8ecd9052
+
+	measure 'Peak Month End' = VAR t = ADDCOLUMNS(FILTER(ALL('Month'), 'Month'[MonthStart] >= DATE(2011, 1, 1)), "@h", [Headcount Month]) VAR mx = MAXX(t, [@h]) RETURN MINX(FILTER(t, [@h] = mx), 'Month'[MonthEnd])
+		formatString: dd mmm yyyy
+		displayFolder: Time
+		lineageTag: 70a63ebc-fc94-4cb7-8bba-59b27b0c4986
+
+	measure 'Headcount Growth' = VAR d = MAX('Month'[MonthEnd]) RETURN IF(MAX('Month'[MonthStart]) >= DATE(2011, 1, 1) && d <= [Peak Month End], [Headcount Month])
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 617d4230-513a-421e-8eb3-ccab1a51b1ea
+
+	measure 'Headcount Decline' = VAR d = MAX('Month'[MonthEnd]) RETURN IF(d >= [Peak Month End], [Headcount Month])
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 8c0a2c0c-55f3-445b-a991-441c36d93bfa
+
+	measure 'Headcount Markers' = VAR d = MAX('Month'[MonthEnd]) RETURN IF(d = [Peak Month End] || d = CALCULATE(MAX('Month'[MonthEnd]), ALL('Month')), [Headcount Month])
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: f468ad15-f346-4caf-8544-4f0d8385f51a
+
+	measure 'Title Headcount' = VAR t = ADDCOLUMNS(FILTER(ALL('Month'), 'Month'[MonthStart] >= DATE(2011, 1, 1)), "@h", [Headcount Month]) VAR mx = MAXX(t, [@h]) VAR pd = MINX(FILTER(t, [@h] = mx), 'Month'[MonthEnd]) VAR ld = CALCULATE(MAX('Month'[MonthEnd]), ALL('Month')) VAR now = CALCULATE([Headcount Month], 'Month'[MonthEnd] = ld) VAR chg = DIVIDE(now - mx, mx) RETURN IF(pd = ld || chg > -0.005, "Headcount is at its highest level", "Down " & FORMAT(-chg, "0%") & " since the " & FORMAT(pd, "mmmm yyyy") & " peak")
+		displayFolder: Text
+		lineageTag: 86a830a1-0650-4b84-a5c3-864273d01add
+
+	column EmpID
+		dataType: int64
+		lineageTag: dc0a943e-f1d2-4adc-b02a-60512fa0f702
+		summarizeBy: none
+		sourceColumn: EmpID
+
+	column EmployeeName
+		dataType: string
+		lineageTag: 0b777485-b03a-4b88-9bf9-58dfdbfb4d5b
+		summarizeBy: none
+		sourceColumn: EmployeeName
+
+	column DeptID
+		dataType: int64
+		isHidden
+		lineageTag: d120db94-dbc7-43b8-ac07-be68f2298a3b
+		summarizeBy: none
+		sourceColumn: DeptID
+
+	column PositionKey
+		dataType: int64
+		isHidden
+		lineageTag: e4902fdd-0dcc-493d-96a5-535929fe0b0d
+		summarizeBy: none
+		sourceColumn: PositionKey
+
+	column ManagerKey
+		dataType: int64
+		isHidden
+		lineageTag: 99986914-78f8-42de-b2be-d21d65b44e8d
+		summarizeBy: none
+		sourceColumn: ManagerKey
+
+	column SourceKey
+		dataType: int64
+		isHidden
+		lineageTag: 848f900e-7ef0-4474-89f8-f32ad53a2970
+		summarizeBy: none
+		sourceColumn: SourceKey
+
+	column Sex
+		dataType: string
+		lineageTag: 32ebace6-e9a4-4f61-a081-72e7fb89f1a6
+		summarizeBy: none
+		sourceColumn: Sex
+
+	column AgeAtSnapshot
+		dataType: int64
+		lineageTag: e9ddc0bf-c964-4f4b-aafc-4bce739d3f46
+		summarizeBy: none
+		sourceColumn: AgeAtSnapshot
+
+	column AgeGroup
+		dataType: string
+		lineageTag: b32dd681-1a9a-4f95-a5d2-dd6dba813d27
+		summarizeBy: none
+		sourceColumn: AgeGroup
+		sortByColumn: 'Age Sort'
+
+	column Race
+		dataType: string
+		lineageTag: ef9ee159-9f77-493b-8eb2-1224730e3ead
+		summarizeBy: none
+		sourceColumn: Race
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: e6a9b80a-c427-4719-beeb-cf2c60cb7b61
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+	column DateofHire
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: bd1d368a-1133-4546-8793-b7ed20c992b5
+		summarizeBy: none
+		sourceColumn: DateofHire
+
+	column DateofTermination
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: bf2020bd-27e5-478b-8433-7919cef706d2
+		summarizeBy: none
+		sourceColumn: DateofTermination
+
+	column HireYear
+		dataType: int64
+		lineageTag: f2687c4e-6e7d-4ba5-b6f6-bb61ac2b9b2c
+		summarizeBy: none
+		sourceColumn: HireYear
+
+	column TenureYears
+		dataType: double
+		lineageTag: 0964aef5-809e-4e00-813a-4326e50056d2
+		summarizeBy: none
+		sourceColumn: TenureYears
+
+	column TenureGroup
+		dataType: string
+		lineageTag: 51994884-32ed-4282-985c-de98b23accdd
+		summarizeBy: none
+		sourceColumn: TenureGroup
+		sortByColumn: 'Tenure Sort'
+
+	column Status
+		dataType: string
+		lineageTag: 9d3cadd0-43c8-4ef8-a08c-c0c3bb2dc320
+		summarizeBy: none
+		sourceColumn: Status
+
+	column Left
+		dataType: int64
+		lineageTag: bae1835b-c84b-4de9-9465-81f4f1437a52
+		summarizeBy: none
+		sourceColumn: Left
+
+	column LeftVoluntarily
+		dataType: int64
+		lineageTag: 1045f07a-55d1-4364-adde-293cd939576b
+		summarizeBy: none
+		sourceColumn: LeftVoluntarily
+
+	column TermReason
+		dataType: string
+		lineageTag: ec13d49b-15b2-4f9c-8691-2330b9e55041
+		summarizeBy: none
+		sourceColumn: TermReason
+
+	column TermReasonGroup
+		dataType: string
+		lineageTag: 8eaf33c2-fe38-4932-9dad-3930a458fdee
+		summarizeBy: none
+		sourceColumn: TermReasonGroup
+
+	column Salary
+		dataType: int64
+		formatString: \$#,0
+		lineageTag: 1739ddc5-db34-4281-9adf-f343e2e3b11a
+		summarizeBy: sum
+		sourceColumn: Salary
+
+	column SalaryBand
+		dataType: string
+		lineageTag: 9a3d4628-6989-41d3-938f-c3adf752af68
+		summarizeBy: none
+		sourceColumn: SalaryBand
+		sortByColumn: 'Salary Band Sort'
+
+	column PerformanceScore
+		dataType: string
+		lineageTag: 4fe04528-ec69-4395-99a3-4981ddb48742
+		summarizeBy: none
+		sourceColumn: PerformanceScore
+		sortByColumn: 'Perf Sort'
+
+	column PerfScoreID
+		dataType: int64
+		lineageTag: 5085d206-de24-4afe-b4ef-0a53b2cc3d8e
+		summarizeBy: none
+		sourceColumn: PerfScoreID
+
+	column Engagement
+		dataType: double
+		lineageTag: e9ba7da2-32b6-493d-9ad3-16da865c04d6
+		summarizeBy: none
+		sourceColumn: Engagement
+
+	column EngagementBand
+		dataType: string
+		lineageTag: 99847358-9bf5-45b9-abe7-411dbe83e406
+		summarizeBy: none
+		sourceColumn: EngagementBand
+		sortByColumn: 'Engagement Sort'
+
+	column EmpSatisfaction
+		dataType: int64
+		lineageTag: f979e12b-8789-4e91-b11a-06d8b51ea620
+		summarizeBy: none
+		sourceColumn: EmpSatisfaction
+
+	column SpecialProjectsCount
+		dataType: int64
+		lineageTag: 94a1392d-f2ab-46e6-b976-1a812a8c065c
+		summarizeBy: none
+		sourceColumn: SpecialProjectsCount
+
+	column DaysLateLast30
+		dataType: int64
+		lineageTag: 358ebf6d-7803-420b-83cc-0663d9a03d92
+		summarizeBy: none
+		sourceColumn: DaysLateLast30
+
+	column Absences
+		dataType: int64
+		lineageTag: 687a7a52-7589-4b44-b6df-8cf4bbfbde3d
+		summarizeBy: none
+		sourceColumn: Absences
+
+	column 'Age Sort' = VAR a = Employees[AgeAtSnapshot] RETURN IF(a <= 29, 1, IF(a <= 39, 2, IF(a <= 49, 3, IF(a <= 59, 4, 5))))
+		dataType: int64
+		isHidden
+		lineageTag: aeda4309-1803-43f9-8c65-2ff94a30c17a
+		summarizeBy: none
+
+	column 'Tenure Sort' = VAR t = Employees[TenureYears] RETURN IF(t <= 1, 1, IF(t <= 3, 2, IF(t <= 5, 3, IF(t <= 8, 4, 5))))
+		dataType: int64
+		isHidden
+		lineageTag: a05baf79-a98a-4d85-9c15-7a6906342041
+		summarizeBy: none
+
+	column 'Salary Band Sort' = VAR v = Employees[Salary] RETURN IF(v <= 55000, 1, IF(v <= 65000, 2, IF(v <= 80000, 3, IF(v <= 100000, 4, 5))))
+		dataType: int64
+		isHidden
+		lineageTag: 690e601f-47a5-446c-95dc-396798ee9b04
+		summarizeBy: none
+
+	column 'Perf Sort' = 5 - Employees[PerfScoreID]
+		dataType: int64
+		isHidden
+		lineageTag: 6abd014f-e45a-482f-87cf-6d75a8f067ed
+		summarizeBy: none
+
+	column 'Engagement Sort' = VAR e = Employees[Engagement] RETURN IF(e < 3, 1, IF(e < 4, 2, IF(e < 4.5, 3, 4)))
+		dataType: int64
+		isHidden
+		lineageTag: 4a6084ac-af18-4800-9805-2f752744f161
+		summarizeBy: none
+
+	column 'Late Status' = IF(Employees[DaysLateLast30] > 0, "Late in last 30 days", "On time")
+		dataType: string
+		lineageTag: b8672c45-4d7a-4ed3-9afd-8241552a4e32
+		summarizeBy: none
+
+	partition Employees = m
+		mode: import
+		source =
+				let
+				    EmployeesRaw = Csv.Document(File.Contents("D:\Desktop\Data Analysis Projects\03_HR_Workforce_Analytics\data\clean\fact_employee.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    EmployeesPromoted = Table.PromoteHeaders(EmployeesRaw, [PromoteAllScalars=true]),
+				    EmployeesSelected = Table.SelectColumns(EmployeesPromoted, {"EmpID", "EmployeeName", "DeptID", "PositionKey", "ManagerKey", "SourceKey", "Sex", "AgeAtSnapshot", "AgeGroup", "Race", "MaritalStatus", "DateofHire", "DateofTermination", "HireYear", "TenureYears", "TenureGroup", "Status", "Left", "LeftVoluntarily", "TermReason", "TermReasonGroup", "Salary", "SalaryBand", "PerformanceScore", "PerfScoreID", "Engagement", "EngagementBand", "EmpSatisfaction", "SpecialProjectsCount", "DaysLateLast30", "Absences"}),
+				    EmployeesBlanks = Table.ReplaceValue(EmployeesSelected, "", null, Replacer.ReplaceValue, {"DateofTermination"}),
+				    EmployeesTyped = Table.TransformColumnTypes(EmployeesBlanks, {{"EmpID", Int64.Type}, {"EmployeeName", type text}, {"DeptID", Int64.Type}, {"PositionKey", Int64.Type}, {"ManagerKey", Int64.Type}, {"SourceKey", Int64.Type}, {"Sex", type text}, {"AgeAtSnapshot", Int64.Type}, {"AgeGroup", type text}, {"Race", type text}, {"MaritalStatus", type text}, {"DateofHire", type date}, {"DateofTermination", type date}, {"HireYear", Int64.Type}, {"TenureYears", type number}, {"TenureGroup", type text}, {"Status", type text}, {"Left", Int64.Type}, {"LeftVoluntarily", Int64.Type}, {"TermReason", type text}, {"TermReasonGroup", type text}, {"Salary", Int64.Type}, {"SalaryBand", type text}, {"PerformanceScore", type text}, {"PerfScoreID", Int64.Type}, {"Engagement", type number}, {"EngagementBand", type text}, {"EmpSatisfaction", Int64.Type}, {"SpecialProjectsCount", Int64.Type}, {"DaysLateLast30", Int64.Type}, {"Absences", Int64.Type}}, "en-US")
+				in
+				    EmployeesTyped
+

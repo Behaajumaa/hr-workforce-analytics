@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');const fs=require('fs');
+const M='/home/claude/p1/node_modules/@fontsource/';
+let css='';for(const w of [400,500,600]){css+=`@font-face{font-family:'Fraunces';font-weight:${w};src:url(file://${M}fraunces/files/fraunces-latin-${w}-normal.woff2)}@font-face{font-family:'Manrope';font-weight:${w};src:url(file://${M}manrope/files/manrope-latin-${w}-normal.woff2)}@font-face{font-family:'Space Grotesk';font-weight:${w};src:url(file://${M}space-grotesk/files/space-grotesk-latin-${w}-normal.woff2)}@font-face{font-family:'DM Sans';font-weight:${w};src:url(file://${M}dm-sans/files/dm-sans-latin-${w}-normal.woff2)}@font-face{font-family:'Plus Jakarta Sans';font-weight:${w};src:url(file://${M}plus-jakarta-sans/files/plus-jakarta-sans-latin-${w}-normal.woff2)}@font-face{font-family:'IBM Plex Mono';font-weight:${w};src:url(file://${M}ibm-plex-mono/files/ibm-plex-mono-latin-${w===600?500:w}-normal.woff2)}@font-face{font-family:'Outfit';font-weight:${w};src:url(file://${M}outfit/files/outfit-latin-${w}-normal.woff2)}`;}
+(async()=>{const b=await chromium.launch();
+for(const n of process.argv.slice(2)){const p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:2});
+const svg=fs.readFileSync(`design/${n}.svg`,'utf8');fs.writeFileSync('design/_r.html',`<html><head><style>${css}body{margin:0}</style></head><body>${svg}</body></html>`);
+await p.goto('file:///home/claude/p3/design/_r.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+await p.screenshot({path:`design/${n}.png`});await p.close();}await b.close();})();

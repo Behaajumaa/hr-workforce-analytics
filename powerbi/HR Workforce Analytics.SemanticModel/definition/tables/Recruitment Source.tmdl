@@ -1,0 +1,33 @@
+table 'Recruitment Source'
+	lineageTag: 0ea1e1a2-b407-4dd7-be61-5efdef5bb488
+
+	column SourceKey
+		dataType: int64
+		isHidden
+		lineageTag: f66ef0c1-6f41-46f9-92b1-1a16497f8477
+		summarizeBy: none
+		sourceColumn: SourceKey
+
+	column RecruitmentSource
+		dataType: string
+		lineageTag: b5460100-c663-471d-afc4-62e76e655c9c
+		summarizeBy: none
+		sourceColumn: RecruitmentSource
+
+	column SourceType
+		dataType: string
+		lineageTag: 0d08d11c-34f8-485c-b811-87c795b9e062
+		summarizeBy: none
+		sourceColumn: SourceType
+
+	partition 'Recruitment Source' = m
+		mode: import
+		source =
+				let
+				    RecruitmentSourceRaw = Csv.Document(File.Contents("D:\Desktop\Data Analysis Projects\03_HR_Workforce_Analytics\data\clean\dim_recruitment_source.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    RecruitmentSourcePromoted = Table.PromoteHeaders(RecruitmentSourceRaw, [PromoteAllScalars=true]),
+				    RecruitmentSourceSelected = Table.SelectColumns(RecruitmentSourcePromoted, {"SourceKey", "RecruitmentSource", "SourceType"}),
+				    RecruitmentSourceTyped = Table.TransformColumnTypes(RecruitmentSourceSelected, {{"SourceKey", Int64.Type}, {"RecruitmentSource", type text}, {"SourceType", type text}}, "en-US")
+				in
+				    RecruitmentSourceTyped
+

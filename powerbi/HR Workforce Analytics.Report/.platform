@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "HR Workforce Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "91a3d8d5-00e6-4554-83ae-5b014705f79d"
+  }
+}

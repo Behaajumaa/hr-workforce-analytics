@@ -1,0 +1,29 @@
+table Month
+	lineageTag: 789a6ef3-4c80-4878-9201-7ebe5457d5ff
+
+	column MonthStart
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: c2568516-b735-4a19-92d7-d5a2d8b65801
+		summarizeBy: none
+		sourceColumn: [MonthStart]
+
+	column MonthEnd
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: d58aa0ab-d10e-46a4-b882-e493069debab
+		summarizeBy: none
+		sourceColumn: [MonthEnd]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c1c0415-7e31-49ab-932e-102a2f7130bc
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	partition Month = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0, 157, 1), "MonthStart", EDATE(DATE(2006, 1, 1), [Value]), "MonthEnd", EOMONTH(DATE(2006, 1, 1), [Value]), "Year", YEAR(EDATE(DATE(2006, 1, 1), [Value])))
+

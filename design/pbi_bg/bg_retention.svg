@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#F4F6F6"/>
+<rect x="0" y="0" width="72" height="720" rx="0" fill="#FFFFFF" />
+<line x1="72.5" y1="0" x2="72.5" y2="720" stroke="#E3E9E9"/>
+<rect x="20" y="20" width="32" height="32" rx="9" fill="#194350" />
+<text x="36" y="41" font-family="Plus Jakarta Sans" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">P</text>
+<rect x="30" y="98" width="6" height="6" rx="1.5" fill="none" stroke="#87979B" stroke-width="1.5"/>
+<rect x="38" y="98" width="6" height="6" rx="1.5" fill="none" stroke="#87979B" stroke-width="1.5"/>
+<rect x="30" y="106" width="6" height="6" rx="1.5" fill="none" stroke="#87979B" stroke-width="1.5"/>
+<rect x="38" y="106" width="6" height="6" rx="1.5" fill="none" stroke="#87979B" stroke-width="1.5"/>
+<circle cx="36" cy="152" r="4" fill="none" stroke="#87979B" stroke-width="1.5"/><path d="M28 164 q8 -10 16 0" fill="none" stroke="#87979B" stroke-width="1.5"/>
+<path d="M28 204 h14 l-3 -3 M44 212 h-14 l3 3" fill="none" stroke="#87979B" stroke-width="1.5" stroke-linecap="round"/>
+<rect x="16" y="240" width="40" height="40" rx="10" fill="#E5EEEE" />
+<path d="M29 267 v-6 M35 267 v-12 M41 267 v-9" stroke="#194350" stroke-width="2" stroke-linecap="round"/>
+<rect x="27" y="306" width="18" height="12" rx="2" fill="none" stroke="#87979B" stroke-width="1.5"/><circle cx="36" cy="312" r="2.5" fill="none" stroke="#87979B" stroke-width="1.5"/>
+<text x="96" y="46" font-family="Plus Jakarta Sans" font-size="24" font-weight="600" fill="#192B32" text-anchor="start">Retention</text>
+<rect x="1028" y="28" width="228" height="36" rx="10" fill="#FFFFFF" stroke="#E3E9E9"/>
+<text x="1042" y="50" font-family="Plus Jakarta Sans" font-size="11" font-weight="500" fill="#87979B" text-anchor="start">Department</text>
+<line x1="1116.5" y1="36" x2="1116.5" y2="56" stroke="#E3E9E9"/>
+<rect x="96" y="92" width="278.0" height="104" rx="16" fill="#FFEBE8" />
+<circle cx="342.0" cy="124" r="14" fill="#FFFFFF"/><circle cx="342.0" cy="124" r="4" fill="#D45F59"/>
+<text x="116" y="122" font-family="Plus Jakarta Sans" font-size="12" font-weight="500" fill="#4A5A60" text-anchor="start">Turnover</text>
+<text x="116" y="184" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" fill="#D45F59" text-anchor="start">of everyone hired has left</text>
+<rect x="390" y="92" width="278.0" height="104" rx="16" fill="#FFF3EE" />
+<circle cx="636.0" cy="124" r="14" fill="#FFFFFF"/><circle cx="636.0" cy="124" r="4" fill="#B9694F"/>
+<text x="410" y="122" font-family="Plus Jakarta Sans" font-size="12" font-weight="500" fill="#4A5A60" text-anchor="start">Left by choice</text>
+<text x="410" y="184" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" fill="#B9694F" text-anchor="start">voluntary exits</text>
+<rect x="684" y="92" width="278.0" height="104" rx="16" fill="#FFEBE8" />
+<circle cx="930.0" cy="124" r="14" fill="#FFFFFF"/><circle cx="930.0" cy="124" r="4" fill="#D45F59"/>
+<text x="704" y="122" font-family="Plus Jakarta Sans" font-size="12" font-weight="500" fill="#4A5A60" text-anchor="start">Let go</text>
+<text x="704" y="184" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" fill="#D45F59" text-anchor="start">terminated for cause</text>
+<rect x="978" y="92" width="278.0" height="104" rx="16" fill="#EAF3F1" />
+<circle cx="1224.0" cy="124" r="14" fill="#FFFFFF"/><circle cx="1224.0" cy="124" r="4" fill="#5E8F88"/>
+<text x="998" y="122" font-family="Plus Jakarta Sans" font-size="12" font-weight="500" fill="#4A5A60" text-anchor="start">Median stay of leavers</text>
+<text x="998" y="184" font-family="Plus Jakarta Sans" font-size="11" font-weight="600" fill="#5E8F88" text-anchor="start">years before leaving</text>
+<rect x="96" y="212" width="548" height="236" rx="16" fill="#FFFFFF" stroke="#E3E9E9"/>
+<text x="116" y="244" font-family="Plus Jakarta Sans" font-size="14" font-weight="600" fill="#192B32" text-anchor="start">Turnover by department</text>
+<text x="116" y="262" font-family="Plus Jakarta Sans" font-size="11" font-weight="400" fill="#87979B" text-anchor="start">Share of each department's hires who have left</text>
+<rect x="660" y="212" width="288" height="236" rx="16" fill="#FFFFFF" stroke="#E3E9E9"/>
+<text x="680" y="244" font-family="Plus Jakarta Sans" font-size="14" font-weight="600" fill="#192B32" text-anchor="start">Exit reasons</text>
+<text x="680" y="262" font-family="Plus Jakarta Sans" font-size="11" font-weight="400" fill="#87979B" text-anchor="start">Leavers by reason family</text>
+<rect x="964" y="212" width="292" height="236" rx="16" fill="#FFFFFF" stroke="#E3E9E9"/>
+<text x="984" y="244" font-family="Plus Jakarta Sans" font-size="14" font-weight="600" fill="#192B32" text-anchor="start">Turnover by engagement</text>
+<text x="984" y="262" font-family="Plus Jakarta Sans" font-size="11" font-weight="400" fill="#87979B" text-anchor="start">Share who left, by engagement score</text>
+<rect x="96" y="464" width="700" height="232" rx="16" fill="#FFFFFF" stroke="#E3E9E9"/>
+<text x="116" y="496" font-family="Plus Jakarta Sans" font-size="14" font-weight="600" fill="#192B32" text-anchor="start">Managers</text>
+<text x="116" y="514" font-family="Plus Jakarta Sans" font-size="11" font-weight="400" fill="#87979B" text-anchor="start">Team size since 2006 and share who have left</text>
+<rect x="812" y="464" width="444" height="232" rx="16" fill="#FFFFFF" stroke="#E3E9E9"/>
+<text x="832" y="496" font-family="Plus Jakarta Sans" font-size="14" font-weight="600" fill="#192B32" text-anchor="start">Turnover by hiring year</text>
+<text x="832" y="514" font-family="Plus Jakarta Sans" font-size="11" font-weight="400" fill="#87979B" text-anchor="start">Share of each year's hires who have left</text>
+</svg>

@@ -1,0 +1,27 @@
+table Manager
+	lineageTag: 83709c84-ce4c-4012-bcbd-5d6837466c50
+
+	column ManagerKey
+		dataType: int64
+		isHidden
+		lineageTag: 3584a6b7-279f-467f-bc41-5454d57b2c9e
+		summarizeBy: none
+		sourceColumn: ManagerKey
+
+	column ManagerName
+		dataType: string
+		lineageTag: 893f5155-d474-47f3-9e09-387e9118a525
+		summarizeBy: none
+		sourceColumn: ManagerName
+
+	partition Manager = m
+		mode: import
+		source =
+				let
+				    ManagerRaw = Csv.Document(File.Contents("D:\Desktop\Data Analysis Projects\03_HR_Workforce_Analytics\data\clean\dim_manager.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    ManagerPromoted = Table.PromoteHeaders(ManagerRaw, [PromoteAllScalars=true]),
+				    ManagerSelected = Table.SelectColumns(ManagerPromoted, {"ManagerKey", "ManagerName"}),
+				    ManagerTyped = Table.TransformColumnTypes(ManagerSelected, {{"ManagerKey", Int64.Type}, {"ManagerName", type text}}, "en-US")
+				in
+				    ManagerTyped
+

@@ -1,0 +1,27 @@
+table Department
+	lineageTag: 2cc201d6-b771-471f-b23f-6fb02d197edd
+
+	column DeptID
+		dataType: int64
+		isHidden
+		lineageTag: 8920386f-4ec7-402d-86de-cece0ba61d93
+		summarizeBy: none
+		sourceColumn: DeptID
+
+	column Department
+		dataType: string
+		lineageTag: e0885931-5ef3-4e66-9b20-496433d9446f
+		summarizeBy: none
+		sourceColumn: Department
+
+	partition Department = m
+		mode: import
+		source =
+				let
+				    DepartmentRaw = Csv.Document(File.Contents("D:\Desktop\Data Analysis Projects\03_HR_Workforce_Analytics\data\clean\dim_department.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    DepartmentPromoted = Table.PromoteHeaders(DepartmentRaw, [PromoteAllScalars=true]),
+				    DepartmentSelected = Table.SelectColumns(DepartmentPromoted, {"DeptID", "Department"}),
+				    DepartmentTyped = Table.TransformColumnTypes(DepartmentSelected, {{"DeptID", Int64.Type}, {"Department", type text}}, "en-US")
+				in
+				    DepartmentTyped
+

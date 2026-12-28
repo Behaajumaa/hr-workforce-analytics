@@ -1,0 +1,11 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+
+# Power BI Desktop local cache/settings
+**/.pbi/
+*.abf
+
+# Data set licence does not allow redistributing modified copies
+data/raw/
+data/clean/
