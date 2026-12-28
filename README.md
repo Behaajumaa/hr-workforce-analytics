@@ -1,6 +1,8 @@
 # Project 03 — HR Workforce Analytics
 
-![Workforce overview page](design/hr_workforce_overview.png)
+**[Open the live Power BI dashboard](https://app.powerbi.com/view?r=eyJrIjoiYjYyYTExODItMTBiNS00NGYzLWIwYWMtZDYzN2M5NWFhMWY5IiwidCI6ImJiYjhjYzEzLTBkOTctNDY1Ny04YTk2LTc2Y2Y5MmRkNzUyOSJ9)**
+
+[![Workforce overview page](design/hr_workforce_overview.png)](https://app.powerbi.com/view?r=eyJrIjoiYjYyYTExODItMTBiNS00NGYzLWIwYWMtZDYzN2M5NWFhMWY5IiwidCI6ImJiYjhjYzEzLTBkOTctNDY1Ny04YTk2LTc2Y2Y5MmRkNzUyOSJ9)
 
 **Business question:** Who joins, how do they perform, are they paid fairly, and why do they leave?
 
